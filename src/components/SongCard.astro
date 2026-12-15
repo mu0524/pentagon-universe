@@ -1,0 +1,29 @@
+---
+import type { Song } from "@lib/songs";
+import { url } from "@lib/url";
+
+interface Props {
+	song: Song;
+}
+
+const { song } = Astro.props;
+const { title, year, status, draft } = song.data;
+
+const STATUS_LABEL = {
+	done: "完整",
+	"calls-only": "只有口號",
+	todo: "整理中",
+} as const;
+---
+
+<li class="songItem">
+	<a class="songItemLink" href={url(`songs/${song.id}/`)}>
+		<span class="songItemKo" lang="ko">{title.ko}</span>
+		<span class="songItemEn">{title.en}</span>
+		<span class="songItemMeta">
+			{year}
+			<span class:list={["songItemStatus", `is-${status}`]}>{STATUS_LABEL[status]}</span>
+			{draft && <span class="songItemStatus is-draft">草稿</span>}
+		</span>
+	</a>
+</li>

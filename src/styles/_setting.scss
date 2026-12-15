@@ -1,0 +1,33 @@
+// ── 色彩 ─────────────────────────────────────
+// UniNavy 是 PENTAGON 官方色的名稱，官方沒有公布色碼，以下深藍為站方暫定
+$colorNavy: #1b2a4a;
+$colorNavyDeep: #0e1730;
+$colorNavyLight: #2c3e66;
+$colorGold: #f2c14e;
+$colorSilver: #dfe4ee;
+$colorText: #eef1f7;
+$colorTextSub: #9aa6c0;
+$colorLine: rgba(223, 228, 238, 0.14);
+
+// ── 字型 ─────────────────────────────────────
+// 標題：英文 Space Grotesk；內文：韓文 Pretendard、中文 Noto Sans TC
+$fontTitle: "Space Grotesk Variable", "Pretendard Variable", "Noto Sans TC Variable", sans-serif;
+$fontBody: "Pretendard Variable", "Noto Sans TC Variable", sans-serif;
+
+// ── RWD 斷點 ──────────────────────────────────
+$breakpointXL: 1536px;
+$breakpointL: 1366px;
+$breakpointM: 1180px;
+$breakpointTablet: 768px;
+$breakpointMobile: 480px;
+$breakpointXS: 375px;
+
+@mixin rwd($width) {
+	@media (max-width: $width) {
+		@content;
+	}
+}
+
+// ── 版面 ─────────────────────────────────────
+$wrapWidth: 960px;
+$wrapPadding: 24px;

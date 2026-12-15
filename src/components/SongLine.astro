@@ -1,0 +1,50 @@
+---
+import { ALL, type Member, type SongLine } from "@lib/songs";
+
+interface Props {
+	line: SongLine;
+	members: Map<string, Member>;
+}
+
+const { line, members } = Astro.props;
+
+const isAll = line.by.includes(ALL);
+const singers = line.by
+	.filter((id) => id !== ALL)
+	.map((id) => members.get(id))
+	.filter((member): member is Member => member !== undefined);
+
+// 左側色條：一位成員用他的顏色，多位平均分段；全員與粉絲喊的顏色交給 SCSS
+const colors = singers.map((member) => member.color);
+let bar: string | undefined;
+if (colors.length === 1) {
+	bar = colors[0];
+} else if (colors.length > 1) {
+	const step = 100 / colors.length;
+	const stops = colors.map(
+		(color, index) => `${color} ${index * step}% ${(index + 1) * step}%`,
+	);
+	bar = `linear-gradient(to bottom, ${stops.join(", ")})`;
+}
+
+let who = singers.map((member) => member.ko).join("·");
+if (line.type === "call") who = "粉絲喊";
+else if (isAll) who = "全員";
+---
+
+<li
+	class:list={["lineItem", `is-${line.type}`, { "is-all": isAll }]}
+	style={bar ? `--lineBar: ${bar}` : undefined}
+	data-t={line.t}
+>
+	<span class="lineWho" lang={line.type === "call" ? undefined : "ko"}>{who}</span>
+	<div class="lineTxt">
+		<p class="lineKo" lang="ko">
+			{line.ko}
+			{line.overlay && <span class="lineOverlay">+ {line.overlay}</span>}
+		</p>
+		{line.roman && <p class="lineRoman">{line.roman}</p>}
+		{line.zh && <p class="lineZh">{line.zh}</p>}
+		{line.note && <p class="lineNote">{line.note}</p>}
+	</div>
+</li>

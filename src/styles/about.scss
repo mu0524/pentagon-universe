@@ -1,0 +1,19 @@
+@use "setting" as *;
+
+.aboutArea {
+	padding-block: 48px 96px;
+
+	h2 {
+		margin-top: 40px;
+		font-size: 1.25rem;
+	}
+
+	p,
+	li {
+		color: $colorTextSub;
+	}
+
+	ul {
+		padding-left: 1.25em;
+	}
+}

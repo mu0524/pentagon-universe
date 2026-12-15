@@ -1,0 +1,49 @@
+@use "setting" as *;
+
+// 首頁主視覺：之後換成五邊形星座的正式視覺
+.heroArea {
+	padding-block: 96px 72px;
+
+	@include rwd($breakpointTablet) {
+		padding-block: 64px 48px;
+	}
+}
+
+.heroLabel {
+	margin: 0 0 12px;
+	color: $colorGold;
+	font-family: $fontTitle;
+	font-size: 0.875rem;
+	letter-spacing: 0.3em;
+}
+
+.heroTitle {
+	margin: 0 0 20px;
+	font-size: clamp(2.5rem, 8vw, 4.5rem);
+	letter-spacing: 0.02em;
+}
+
+.heroTxt {
+	margin: 0 0 32px;
+	color: $colorTextSub;
+}
+
+.heroBtn {
+	display: inline-block;
+	padding: 12px 28px;
+	border: 1px solid $colorGold;
+	border-radius: 999px;
+	color: $colorGold;
+	font-family: $fontTitle;
+	text-decoration: none;
+	transition: background-color 0.2s, color 0.2s;
+
+	&:hover {
+		background-color: $colorGold;
+		color: $colorNavyDeep;
+	}
+}
+
+.homeSongArea {
+	padding-block: 0 96px;
+}

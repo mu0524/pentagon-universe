@@ -1,0 +1,40 @@
+---
+import SongCard from "@components/SongCard.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getSongs } from "@lib/songs";
+import { url } from "@lib/url";
+import "@styles/home.scss";
+import "@styles/songs.scss";
+
+const songs = (await getSongs()).slice(0, 6);
+---
+
+<BaseLayout>
+	<section class="heroArea">
+		<div class="wrap">
+			<p class="heroLabel">FOR UNIVERSE</p>
+			<h1 class="heroTitle">PENTAGON<br />應援星圖</h1>
+			<p class="heroTxt">
+				歌詞、應援口號、羅馬拼音與中文翻譯，跟著唱、跟著喊。
+			</p>
+			<a class="heroBtn" href={url("songs/")}>查看歌曲</a>
+		</div>
+	</section>
+
+	<section class="homeSongArea">
+		<div class="wrap">
+			<h2>最新整理</h2>
+			{
+				songs.length > 0 ? (
+					<ul class="songList">
+						{songs.map((song) => (
+							<SongCard song={song} />
+						))}
+					</ul>
+				) : (
+					<p class="emptyTxt">第一批歌曲整理中，敬請期待。</p>
+				)
+			}
+		</div>
+	</section>
+</BaseLayout>

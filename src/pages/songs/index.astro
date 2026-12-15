@@ -1,0 +1,27 @@
+---
+import SongCard from "@components/SongCard.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getSongs } from "@lib/songs";
+import "@styles/songs.scss";
+
+const songs = await getSongs();
+---
+
+<BaseLayout title="歌曲" description="PENTAGON 歌曲應援法列表。">
+	<section class="songListArea">
+		<div class="wrap">
+			<h1>歌曲</h1>
+			{
+				songs.length > 0 ? (
+					<ul class="songList">
+						{songs.map((song) => (
+							<SongCard song={song} />
+						))}
+					</ul>
+				) : (
+					<p class="emptyTxt">第一批歌曲整理中，敬請期待。</p>
+				)
+			}
+		</div>
+	</section>
+</BaseLayout>

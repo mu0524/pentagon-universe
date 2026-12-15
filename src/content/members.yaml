@@ -1,0 +1,55 @@
+# 成員資料
+# - color 是站方暫定色（官方沒有公布個人色），定案前可以直接改
+# - order 是暫定的顯示順序，定案前要對照官方資料
+# - E'Dawn 2018 年離團，former: true；舊歌仍保留他的段落
+- id: jinho
+  ko: 진호
+  en: Jinho
+  color: "#f2c14e"
+  order: 1
+- id: hui
+  ko: 후이
+  en: Hui
+  color: "#f28c8c"
+  order: 2
+- id: hongseok
+  ko: 홍석
+  en: Hongseok
+  color: "#f2a65a"
+  order: 3
+- id: edawn
+  ko: 이던
+  en: E'Dawn
+  color: "#b0b7c3"
+  former: true
+  order: 4
+- id: shinwon
+  ko: 신원
+  en: Shinwon
+  color: "#7bd389"
+  order: 5
+- id: yeoone
+  ko: 여원
+  en: Yeo One
+  color: "#6ec6e8"
+  order: 6
+- id: yanan
+  ko: 옌안
+  en: Yan An
+  color: "#9fa8ff"
+  order: 7
+- id: yuto
+  ko: 유토
+  en: Yuto
+  color: "#4fd1c5"
+  order: 8
+- id: kino
+  ko: 키노
+  en: Kino
+  color: "#e88bd6"
+  order: 9
+- id: wooseok
+  ko: 우석
+  en: Wooseok
+  color: "#ffd6a5"
+  order: 10

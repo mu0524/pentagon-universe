@@ -1,0 +1,34 @@
+# 範例檔：示範四種呈現方式的寫法，draft: true 只在開發時顯示，正式站不會輸出
+# 新增歌曲時複製這支檔案，檔名改成歌曲 slug（英文小寫加連字號），內容換成實際資料
+title:
+  ko: 예시 곡
+  en: Example Song
+year: 2026
+lineup: [jinho, hui, hongseok, shinwon, yeoone, yanan, yuto, kino, wooseok]
+status: todo
+draft: true
+sources: []
+lines:
+  - t: 12.4
+    type: sing
+    by: [jinho]
+    ko: （歌詞原文）
+    roman: (romanization)
+    zh: （中文翻譯）
+  - t: 15.0
+    type: call
+    ko: （應援口號）
+    roman: (romanization)
+  - t: 18.2
+    type: sing
+    by: [hui, kino]
+    ko: （歌詞原文）
+    roman: (romanization)
+    zh: （中文翻譯）
+    overlay: （同時喊的口號）
+  - t: 40.0
+    type: together
+    by: [all]
+    ko: （一起唱的副歌）
+    roman: (romanization)
+    zh: （中文翻譯）

@@ -1,0 +1,8 @@
+# 專輯資料（作品年表用）
+# 格式：
+# - id: positive          # 歌曲的 album 填這個 id
+#   title: Positive
+#   titleKo: 포지티브       # 有韓文名才填
+#   type: mini            # mini / full / single / special / japanese / ost / other
+#   release: 2018-04-02   # 發行日，填之前先對照官方資料
+[]

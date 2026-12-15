@@ -1,0 +1,68 @@
+---
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/noto-sans-tc";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+import "@styles/global.scss";
+import { url } from "@lib/url";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const SITE_NAME = "PENTAGON 應援星圖";
+const {
+	title,
+	description = "PENTAGON 非官方應援法網站：歌詞、應援口號、羅馬拼音與中文翻譯。",
+} = Astro.props;
+const pageTitle = title ? `${title}｜${SITE_NAME}` : SITE_NAME;
+
+const nav = [
+	{ href: url("songs/"), label: "歌曲" },
+	{ href: url("about/"), label: "關於" },
+];
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#1b2a4a" />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
+		<title>{pageTitle}</title>
+	</head>
+	<body>
+		<header class="headerArea">
+			<div class="wrap">
+				<a class="headerLogo" href={url()}>PENTAGON <span>應援星圖</span></a>
+				<nav class="headerNav" aria-label="主選單">
+					{
+						nav.map((item) => (
+							<a
+								href={item.href}
+								aria-current={current.startsWith(item.href) ? "page" : undefined}
+							>
+								{item.label}
+							</a>
+						))
+					}
+				</nav>
+			</div>
+		</header>
+		<main>
+			<slot />
+		</main>
+		<footer class="footerArea">
+			<div class="wrap">
+				<p>
+					非官方粉絲站，非商業用途。歌曲、歌詞與表演的版權屬於 CUBE
+					Entertainment 與各創作者。
+				</p>
+			</div>
+		</footer>
+	</body>
+</html>

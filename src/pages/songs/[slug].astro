@@ -1,0 +1,55 @@
+---
+import SongLineItem from "@components/SongLine.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getMemberMap, getSongs, type Song } from "@lib/songs";
+import { url } from "@lib/url";
+import "@styles/song.scss";
+
+export async function getStaticPaths() {
+	const songs = await getSongs();
+	return songs.map((song) => ({ params: { slug: song.id }, props: { song } }));
+}
+
+interface Props {
+	song: Song;
+}
+
+const { song } = Astro.props;
+const { title, year, lineup, lines } = song.data;
+const members = await getMemberMap();
+const lineupNames = lineup
+	.map((id) => members.get(id)?.ko)
+	.filter((name): name is string => name !== undefined);
+---
+
+<BaseLayout
+	title={`${title.ko} ${title.en}`}
+	description={`PENTAGON〈${title.en}〉應援法：歌詞、應援口號、羅馬拼音與中文翻譯。`}
+>
+	<article class="songArea">
+		<div class="wrap">
+			<a class="songBack" href={url("songs/")}>← 歌曲列表</a>
+			<header class="songHead">
+				<h1 class="songTitle">
+					<span lang="ko">{title.ko}</span>
+					<span class="songTitleEn">{title.en}</span>
+				</h1>
+				<p class="songMeta">
+					{year}
+					{lineupNames.length > 0 && <span lang="ko">{lineupNames.join("·")}</span>}
+				</p>
+			</header>
+			{
+				lines.length > 0 ? (
+					<ol class="lineList">
+						{lines.map((line) => (
+							<SongLineItem line={line} members={members} />
+						))}
+					</ol>
+				) : (
+					<p class="emptyTxt">這首歌的應援法整理中。</p>
+				)
+			}
+		</div>
+	</article>
+</BaseLayout>

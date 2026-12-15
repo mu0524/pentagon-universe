@@ -1,0 +1,65 @@
+@use "setting" as *;
+
+.songListArea {
+	padding-block: 48px 96px;
+}
+
+.songList {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.songItemLink {
+	display: grid;
+	gap: 4px;
+	height: 100%;
+	padding: 20px;
+	border: 1px solid $colorLine;
+	border-radius: 12px;
+	background-color: rgba($colorNavyLight, 0.35);
+	text-decoration: none;
+	transition: border-color 0.2s;
+
+	&:hover {
+		border-color: $colorGold;
+	}
+}
+
+.songItemKo {
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+.songItemEn {
+	color: $colorTextSub;
+	font-family: $fontTitle;
+}
+
+.songItemMeta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 8px;
+	color: $colorTextSub;
+	font-size: 0.875rem;
+}
+
+.songItemStatus {
+	padding: 0 8px;
+	border: 1px solid currentColor;
+	border-radius: 4px;
+	font-size: 0.75rem;
+
+	&.is-done {
+		color: $colorGold;
+	}
+
+	&.is-draft {
+		color: #f28c8c;
+	}
+}

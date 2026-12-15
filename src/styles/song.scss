@@ -1,0 +1,144 @@
+@use "setting" as *;
+
+.songArea {
+	padding-block: 32px 96px;
+}
+
+.songBack {
+	color: $colorTextSub;
+	font-size: 0.875rem;
+	text-decoration: none;
+
+	&:hover {
+		color: $colorText;
+	}
+}
+
+.songHead {
+	margin-block: 16px 40px;
+}
+
+.songTitle {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 16px;
+	margin: 0 0 8px;
+	font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.songTitleEn {
+	color: $colorTextSub;
+	font-size: 0.5em;
+}
+
+.songMeta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+	color: $colorTextSub;
+}
+
+// ── 歌詞行 ───────────────────────────────────
+// sing：一般字色＋左側成員色條
+// call：粉絲喊，金色粗體、整行亮起
+// together：偶像與粉絲一起唱，金色底線光暈
+// overlay：偶像唱的同時粉絲喊，歌詞旁的小標籤
+.lineList {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lineItem {
+	--lineBar: transparent;
+
+	display: grid;
+	grid-template-columns: 4px 72px 1fr;
+	gap: 16px;
+	padding: 10px 12px 10px 0;
+	border-radius: 8px;
+
+	&::before {
+		content: "";
+		border-radius: 2px;
+		background: var(--lineBar);
+	}
+
+	&.is-all {
+		--lineBar: #{$colorGold};
+	}
+
+	&.is-call {
+		background-color: rgba($colorGold, 0.1);
+
+		.lineWho,
+		.lineKo {
+			color: $colorGold;
+			font-weight: 700;
+		}
+	}
+
+	&.is-together .lineKo {
+		text-decoration: underline;
+		text-decoration-color: rgba($colorGold, 0.7);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 6px;
+		text-shadow: 0 0 12px rgba($colorGold, 0.45);
+	}
+
+	@include rwd($breakpointMobile) {
+		grid-template-columns: 4px 1fr;
+		gap: 4px 12px;
+
+		.lineWho {
+			grid-column: 2;
+		}
+
+		.lineTxt {
+			grid-column: 2;
+		}
+	}
+}
+
+.lineWho {
+	padding-top: 2px;
+	color: $colorTextSub;
+	font-size: 0.875rem;
+}
+
+.lineTxt {
+	p {
+		margin: 0;
+	}
+}
+
+.lineKo {
+	font-size: 1.125rem;
+}
+
+.lineOverlay {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 0 8px;
+	border: 1px dashed rgba($colorGold, 0.8);
+	border-radius: 999px;
+	color: $colorGold;
+	font-size: 0.875rem;
+	font-weight: 700;
+	vertical-align: middle;
+}
+
+.lineRoman,
+.lineZh,
+.lineNote {
+	color: $colorTextSub;
+	font-size: 0.9375rem;
+}
+
+.lineNote {
+	font-size: 0.8125rem;
+}
