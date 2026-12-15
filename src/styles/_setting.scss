@@ -1,8 +1,9 @@
 // ── 色彩 ─────────────────────────────────────
-// UniNavy 是 PENTAGON 官方色的名稱，官方沒有公布色碼，以下深藍為站方暫定
-$colorNavy: #1b2a4a;
-$colorNavyDeep: #0e1730;
-$colorNavyLight: #2c3e66;
+// 官方應援色 UNINAVY = Pantone 282 C（#041e42 為 Pantone 公布的 sRGB 對照值）
+// Deep、Light 是同色相推算的深淺階，分別用在背景外圈與卡片底色
+$colorNavy: #041e42;
+$colorNavyDeep: #020f22;
+$colorNavyLight: #1a3966;
 $colorGold: #f2c14e;
 $colorSilver: #dfe4ee;
 $colorText: #eef1f7;

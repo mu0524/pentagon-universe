@@ -53,7 +53,7 @@ pnpm lint      # Biome 檢查並修正 src
 
 ## 視覺方向：UNIVERSE 星圖
 
-- 主色是官方色 UniNavy 的深藍（官方沒有公布色碼，`_setting.scss` 的色碼是暫定），配星光金、銀白
+- 主色是官方應援色 UNINAVY（Pantone 282 C，`#041e42`），配星光金、銀白；深淺兩階由 282 C 推算
 - 圖形以五邊形（PENTAGON）與星點連成的星座為主；不用 emoji 當圖示
 - 標題字 Space Grotesk、韓文 Pretendard、中文 Noto Sans TC
 - 演唱會現場用的模式叫「應援棒模式」：深色、口號放大發光、螢幕常亮
